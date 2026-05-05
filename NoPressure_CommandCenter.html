@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>No Pressure Command Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --black: #0A0A0A;
+    --blue: #2A8FD4;
+    --blue-dark: #1a6fa8;
+    --blue-light: #E8F4FC;
+    --white: #FFFFFF;
+    --gray: #6B6B6B;
+    --light: #F5F5F5;
+    --border: #E0E0E0;
+    --green: #2ECC71;
+    --yellow: #F39C12;
+    --red: #E74C3C;
+    --card-bg: #FFFFFF;
+    --page-bg: #F2F4F7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--page-bg);
+    color: var(--black);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--black);
+    padding: 16px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-logo {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--white); letter-spacing: 0.5px;
+    line-height: 1;
+  }
+  .header-text p {
+    font-size: 11px; color: #888; margin-top: 2px;
+  }
+  .back-btn {
+    background: none; border: none;
+    color: var(--blue); font-size: 22px;
+    cursor: pointer; padding: 4px; margin-right: 4px;
+    display: none;
+  }
+
+  /* ── HOME SCREEN ── */
+  .home { padding: 20px 16px; }
+
+  .greeting {
+    margin-bottom: 20px;
+  }
+  .greeting h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--black);
+  }
+  .greeting p { font-size: 13px; color: var(--gray); margin-top: 3px; }
+
+  .mode-grid {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .mode-btn {
+    background: var(--card-bg);
+    border: none; border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: left;
+    transition: transform 0.1s, box-shadow 0.1s;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-btn:active { transform: scale(0.98); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .mode-btn.primary { background: var(--black); }
+  .mode-btn.primary .mode-title { color: var(--white); }
+  .mode-btn.primary .mode-desc { color: #888; }
+
+  .mode-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .mode-icon.blue { background: var(--blue-light); }
+  .mode-icon.black { background: rgba(255,255,255,0.1); }
+  .mode-icon.green { background: #E8F8F0; }
+  .mode-icon.yellow { background: #FEF9E7; }
+  .mode-icon.red { background: #FDEDEC; }
+
+  .mode-text { flex: 1; }
+  .mode-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+  }
+  .mode-desc { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.3; }
+
+  .mode-arrow { color: var(--gray); font-size: 18px; }
+  .mode-btn.primary .mode-arrow { color: #555; }
+
+  /* ── SCREEN ── */
+  .screen { display: none; padding: 16px; }
+  .screen.active { display: block; }
+
+  .screen-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .screen-subtitle { font-size: 13px; color: var(--gray); margin-bottom: 20px; }
+
+  /* ── FORM ── */
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600;
+    color: var(--gray); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 15px;
+    font-family: 'Barlow', sans-serif;
+    background: var(--white); color: var(--black);
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--blue);
+  }
+  .field textarea { resize: none; min-height: 90px; line-height: 1.5; }
+
+  /* ── STATUS SELECTOR ── */
+  .status-row { display: flex; gap: 8px; }
+  .status-opt {
+    flex: 1; padding: 10px 6px; border-radius: 8px;
+    border: 2px solid var(--border);
+    font-size: 12px; font-weight: 700;
+    text-align: center; cursor: pointer;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .status-opt.good { color: var(--green); }
+  .status-opt.attention { color: var(--yellow); }
+  .status-opt.urgent { color: var(--red); }
+  .status-opt.good.selected { background: #E8F8F0; border-color: var(--green); }
+  .status-opt.attention.selected { background: #FEF9E7; border-color: var(--yellow); }
+  .status-opt.urgent.selected { background: #FDEDEC; border-color: var(--red); }
+
+  /* ── SURFACES ── */
+  .surface-card {
+    background: var(--white); border-radius: 10px;
+    padding: 14px; margin-bottom: 10px;
+    border: 1.5px solid var(--border);
+  }
+  .surface-name {
+    font-size: 13px; font-weight: 600; margin-bottom: 8px;
+  }
+
+  /* ── SUBMIT BTN ── */
+  .submit-btn {
+    width: 100%; padding: 16px;
+    background: var(--blue); color: var(--white);
+    border: none; border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 0.5px; cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .submit-btn:active { transform: scale(0.98); background: var(--blue-dark); }
+  .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+  .submit-btn.black { background: var(--black); }
+
+  /* ── OUTPUT ── */
+  .output-card {
+    background: var(--white); border-radius: 14px;
+    padding: 20px; margin-top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: none;
+  }
+  .output-card.visible { display: block; }
+
+  .output-section {
+    margin-bottom: 18px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .output-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .output-label {
+    font-size: 10px; font-weight: 700; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .output-text {
+    font-size: 14px; line-height: 1.6; color: var(--black);
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--light); border: none;
+    padding: 8px 14px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; color: var(--gray);
+    cursor: pointer; margin-top: 10px;
+    transition: background 0.15s;
+  }
+  .copy-btn:active { background: var(--border); }
+
+  /* ── LOADING ── */
+  .loading {
+    display: none; text-align: center;
+    padding: 32px 20px;
+  }
+  .loading.visible { display: block; }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading p { font-size: 13px; color: var(--gray); }
+
+  /* ── NEXT STEPS ── */
+  .next-steps {
+    background: var(--black); border-radius: 12px;
+    padding: 16px; margin-top: 16px;
+    display: none;
+  }
+  .next-steps.visible { display: block; }
+  .next-steps h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--blue); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 10px;
+  }
+  .next-step-item {
+    display: flex; gap: 10px;
+    margin-bottom: 8px; align-items: flex-start;
+  }
+  .next-step-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--blue); color: var(--white);
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .next-step-text { font-size: 13px; color: #CCC; line-height: 1.4; }
+
+  /* ── PDF DOWNLOAD ── */
+  .pdf-btn {
+    width: 100%; padding: 14px;
+    background: var(--green); color: var(--white);
+    border: none; border-radius: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700;
+    cursor: pointer; margin-top: 12px;
+    display: none; align-items: center;
+    justify-content: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .pdf-btn.visible { display: flex; }
+  .pdf-btn:active { opacity: 0.85; }
+
+  /* ── TABS ── */
+  .tab-row {
+    display: flex; gap: 8px; margin-bottom: 16px;
+    overflow-x: auto; padding-bottom: 2px;
+  }
+  .tab {
+    padding: 8px 16px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    font-size: 13px; font-weight: 600;
+    background: var(--white); cursor: pointer;
+    white-space: nowrap; transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--black); color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* ── WEEK DAY TAGS ── */
+  .day-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .day-tag {
+    padding: 6px 12px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    font-size: 12px; font-weight: 600;
+    background: var(--white); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .day-tag.selected {
+    background: var(--blue); color: var(--white);
+    border-color: var(--blue);
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  .tip-box {
+    background: var(--blue-light); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 16px;
+    font-size: 12px; color: var(--blue-dark); line-height: 1.5;
+  }
+
+  .error-box {
+    background: #FDEDEC; border-radius: 10px;
+    padding: 12px 14px; margin-top: 12px;
+    font-size: 13px; color: var(--red);
+    display: none;
+  }
+  .error-box.visible { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <button class="back-btn" id="backBtn" onclick="goHome()">&#8592;</button>
+  <div class="header-logo">💧</div>
+  <div class="header-text">
+    <h1>NO PRESSURE</h1>
+    <p id="headerSub">Command Center</p>
+  </div>
+</div>
+
+<!-- HOME SCREEN -->
+<div id="homeScreen" class="home">
+  <div class="greeting">
+    <h2 id="greetingText">Good morning, Mike.</h2>
+    <p>What do you need right now?</p>
+  </div>
+
+  <div class="mode-grid">
+    <button class="mode-btn primary" onclick="showScreen('weekScreen')">
+      <div class="mode-icon black">📋</div>
+      <div class="mode-text">
+        <div class="mode-title">Start My Week</div>
+        <div class="mode-desc">Weekly focus, plan, and routing for all departments</div>
+      </div>
+      <div class="mode-arrow">›</div>
+    </button>
+
+    <button class="mode-btn" onclick="showScreen('jobScreen')">
+      <div class="mode-icon blue">🏠</div>
+      <div class="mode-text">
+        <div class="mode-title">I Have a Job Today</div>
+        <div class="mode-desc">Customer briefing, upsell prep, conversation starters</div>
+      </div>
+      <div class="mode-arrow">›</div>
+    </button>
+
+    <button class="mode-btn" onclick="showScreen('postjobScreen')">
+      <div class="mode-icon green">✅</div>
+      <div class="mode-text">
+        <div class="mode-title">Job Just Finished</div>
+        <div class="mode-desc">Post-job notes, property report, follow-up sequence</div>
+      </div>
+      <div class="mode-arrow">›</div>
+    </button>
+
+    <button class="mode-btn" onclick="showScreen('leadScreen')">
+      <div class="mode-icon yellow">⚡</div>
+      <div class="mode-text">
+        <div class="mode-title">New Lead Came In</div>
+        <div class="mode-desc">How to respond, close strategy, pricing guidance</div>
+      </div>
+      <div class="mode-arrow">›</div>
+    </button>
+
+    <button class="mode-btn" onclick="showScreen('contentScreen')">
+      <div class="mode-icon red">🎬</div>
+      <div class="mode-text">
+        <div class="mode-title">I Need Content</div>
+        <div class="mode-desc">MAike video concept, script, Higgsfield prompt, caption</div>
+      </div>
+      <div class="mode-arrow">›</div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: START MY WEEK -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="weekScreen" class="screen">
+  <div class="screen-title">Start My Week</div>
+  <div class="screen-subtitle">Tell me the focus and I'll build your whole week.</div>
+
+  <div class="field">
+    <label>Service Focus This Week</label>
+    <select id="weekService">
+      <option value="">Select a service...</option>
+      <option>Oxidation Removal</option>
+      <option>House Washing</option>
+      <option>Roof Cleaning</option>
+      <option>Concrete / Driveway Washing</option>
+      <option>Gutter Cleaning</option>
+      <option>Deck and Fence Cleaning</option>
+      <option>Window Cleaning</option>
+      <option>Commercial Accounts</option>
+      <option>Maintenance Plans</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Anything specific going on this week?</label>
+    <textarea id="weekContext" placeholder="e.g. I have 3 commercial jobs, I want to push upsells, I have a big proposal to send..." rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Current weekly revenue pace (optional)</label>
+    <input type="text" id="weekRevenue" placeholder="e.g. $1,200 so far this month">
+  </div>
+
+  <button class="submit-btn black" onclick="runWeek()">Build My Week ›</button>
+
+  <div class="loading" id="weekLoading">
+    <div class="spinner"></div>
+    <p>Building your weekly plan...</p>
+  </div>
+  <div class="error-box" id="weekError"></div>
+  <div class="output-card" id="weekOutput"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN 2: JOB TODAY -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="jobScreen" class="screen">
+  <div class="screen-title">Job Briefing</div>
+  <div class="screen-subtitle">I'll pull their history and prep your game plan.</div>
+
+  <div class="field">
+    <label>Customer Name</label>
+    <input type="text" id="jobCustomer" placeholder="First and last name">
+  </div>
+
+  <div class="field">
+    <label>Service Address</label>
+    <input type="text" id="jobAddress" placeholder="Street, City">
+  </div>
+
+  <div class="field">
+    <label>Service Booked Today</label>
+    <select id="jobService">
+      <option value="">Select service...</option>
+      <option>House Washing</option>
+      <option>Oxidation Removal</option>
+      <option>Roof Cleaning</option>
+      <option>Concrete / Driveway Washing</option>
+      <option>Gutter Cleaning</option>
+      <option>Deck and Fence Cleaning</option>
+      <option>Window Cleaning</option>
+      <option>Full Exterior Package</option>
+      <option>Commercial Cleaning</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Customer History (paste from Jobber or describe)</label>
+    <textarea id="jobHistory" placeholder="e.g. Been a customer since 2022, last service was roof wash in October, lifetime value $640. Or just type what you know." rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Anything you already know about this property?</label>
+    <textarea id="jobNotes" placeholder="e.g. Big driveway, older siding, they mentioned their fence looks bad last time..." rows="3"></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="runJob()">Get My Briefing ›</button>
+
+  <div class="loading" id="jobLoading">
+    <div class="spinner"></div>
+    <p>Pulling customer intel...</p>
+  </div>
+  <div class="error-box" id="jobError"></div>
+  <div class="output-card" id="jobOutput"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN 3: POST JOB -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="postjobScreen" class="screen">
+  <div class="screen-title">Job Just Finished</div>
+  <div class="screen-subtitle">Drop your notes and I'll handle the rest.</div>
+
+  <div class="field">
+    <label>Customer Name</label>
+    <input type="text" id="pjCustomer" placeholder="First and last name">
+  </div>
+
+  <div class="field">
+    <label>Property Address</label>
+    <input type="text" id="pjAddress" placeholder="Street, City">
+  </div>
+
+  <div class="field">
+    <label>Services Completed Today</label>
+    <textarea id="pjServices" placeholder="e.g. House wash, driveway, oxidation removal on 4 north panels..." rows="2"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Total Invoice Amount</label>
+    <input type="text" id="pjTotal" placeholder="e.g. $540">
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;">Property Condition Notes</div>
+
+  <div id="surfaceFields">
+    <!-- Siding -->
+    <div class="surface-card">
+      <div class="surface-name">Siding / Exterior Walls</div>
+      <div class="status-row">
+        <div class="status-opt good" onclick="setStatus(this,'siding','good')">GOOD</div>
+        <div class="status-opt attention" onclick="setStatus(this,'siding','attention')">ATTENTION</div>
+        <div class="status-opt urgent" onclick="setStatus(this,'siding','urgent')">URGENT</div>
+      </div>
+      <input type="hidden" id="siding_status" value="">
+      <textarea id="siding_notes" placeholder="Notes on siding condition..." rows="2" style="margin-top:10px;width:100%;padding:10px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:Barlow,sans-serif;font-size:14px;outline:none;"></textarea>
+    </div>
+    <!-- Roof -->
+    <div class="surface-card">
+      <div class="surface-name">Roof</div>
+      <div class="status-row">
+        <div class="status-opt good" onclick="setStatus(this,'roof','good')">GOOD</div>
+        <div class="status-opt attention" onclick="setStatus(this,'roof','attention')">ATTENTION</div>
+        <div class="status-opt urgent" onclick="setStatus(this,'roof','urgent')">URGENT</div>
+      </div>
+      <input type="hidden" id="roof_status" value="">
+      <textarea id="roof_notes" placeholder="Notes on roof condition..." rows="2" style="margin-top:10px;width:100%;padding:10px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:Barlow,sans-serif;font-size:14px;outline:none;"></textarea>
+    </div>
+    <!-- Gutters -->
+    <div class="surface-card">
+      <div class="surface-name">Gutters</div>
+      <div class="status-row">
+        <div class="status-opt good" onclick="setStatus(this,'gutters','good')">GOOD</div>
+        <div class="status-opt attention" onclick="setStatus(this,'gutters','attention')">ATTENTION</div>
+        <div class="status-opt urgent" onclick="setStatus(this,'gutters','urgent')">URGENT</div>
+      </div>
+      <input type="hidden" id="gutters_status" value="">
+      <textarea id="gutters_notes" placeholder="Notes on gutter condition..." rows="2" style="margin-top:10px;width:100%;padding:10px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:Barlow,sans-serif;font-size:14px;outline:none;"></textarea>
+    </div>
+    <!-- Concrete -->
+    <div class="surface-card">
+      <div class="surface-name">Driveway / Concrete</div>
+      <div class="status-row">
+        <div class="status-opt good" onclick="setStatus(this,'concrete','good')">GOOD</div>
+        <div class="status-opt attention" onclick="setStatus(this,'concrete','attention')">ATTENTION</div>
+        <div class="status-opt urgent" onclick="setStatus(this,'concrete','urgent')">URGENT</div>
+      </div>
+      <input type="hidden" id="concrete_status" value="">
+      <textarea id="concrete_notes" placeholder="Notes on driveway/concrete..." rows="2" style="margin-top:10px;width:100%;padding:10px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:Barlow,sans-serif;font-size:14px;outline:none;"></textarea>
+    </div>
+    <!-- Deck -->
+    <div class="surface-card">
+      <div class="surface-name">Deck / Fence</div>
+      <div class="status-row">
+        <div class="status-opt good" onclick="setStatus(this,'deck','good')">GOOD</div>
+        <div class="status-opt attention" onclick="setStatus(this,'deck','attention')">ATTENTION</div>
+        <div class="status-opt urgent" onclick="setStatus(this,'deck','urgent')">URGENT</div>
+      </div>
+      <input type="hidden" id="deck_status" value="">
+      <textarea id="deck_notes" placeholder="Notes on deck/fence..." rows="2" style="margin-top:10px;width:100%;padding:10px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:Barlow,sans-serif;font-size:14px;outline:none;"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="field">
+    <label>Additional observations or upsell opportunities spotted</label>
+    <textarea id="pjObs" placeholder="e.g. Neighbor's driveway is filthy, customer mentioned they want their fence done next time, nice neighborhood with similar homes..." rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Customer vibe</label>
+    <select id="pjVibe">
+      <option value="">Select...</option>
+      <option>Very happy, chatty</option>
+      <option>Happy, professional</option>
+      <option>Neutral, quiet</option>
+      <option>Had a concern, resolved it</option>
+      <option>Not home</option>
+    </select>
+  </div>
+
+  <button class="submit-btn" style="background:var(--green);" onclick="runPostJob()">Generate Report + Follow-up ›</button>
+
+  <div class="loading" id="pjLoading">
+    <div class="spinner"></div>
+    <p>Generating property report and follow-up...</p>
+  </div>
+  <div class="error-box" id="pjError"></div>
+  <div class="output-card" id="pjOutput"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN 4: NEW LEAD -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="leadScreen" class="screen">
+  <div class="screen-title">New Lead</div>
+  <div class="screen-subtitle">Tell me what came in and I'll tell you exactly what to do.</div>
+
+  <div class="field">
+    <label>Lead Type</label>
+    <select id="leadType">
+      <option value="">Select...</option>
+      <option>Residential homeowner</option>
+      <option>Commercial business</option>
+      <option>Property manager</option>
+      <option>Restaurant or storefront</option>
+      <option>Fleet or vehicles</option>
+      <option>HOA or community</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>How did they reach out?</label>
+    <select id="leadSource">
+      <option value="">Select...</option>
+      <option>Email</option>
+      <option>Phone call</option>
+      <option>Text message</option>
+      <option>Website quote form / ResponsiBid</option>
+      <option>Social media DM</option>
+      <option>Referral</option>
+      <option>Google</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>What do they need?</label>
+    <textarea id="leadDetails" placeholder="Paste their message or describe what they asked for. Include any details they gave like size, location, timeline..." rows="4"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Have you responded yet?</label>
+    <select id="leadResponded">
+      <option value="no">No, need to respond</option>
+      <option value="yes">Yes, waiting on them</option>
+      <option value="quoted">Sent a quote, no response</option>
+    </select>
+  </div>
+
+  <button class="submit-btn" style="background:var(--yellow);color:var(--black);" onclick="runLead()">Get My Close Strategy ›</button>
+
+  <div class="loading" id="leadLoading">
+    <div class="spinner"></div>
+    <p>Building your close strategy...</p>
+  </div>
+  <div class="error-box" id="leadError"></div>
+  <div class="output-card" id="leadOutput"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCREEN 5: CONTENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div id="contentScreen" class="screen">
+  <div class="screen-title">MAike Content</div>
+  <div class="screen-subtitle">One input. Full video package ready to generate.</div>
+
+  <div class="tip-box">
+    MAike is your AI brand character. Hype, energetic, animated. Talks like everything is the most interesting thing he has ever seen. Never sounds like an ad.
+  </div>
+
+  <div class="field">
+    <label>Topic or Service</label>
+    <select id="contentService">
+      <option value="">Select...</option>
+      <option>Oxidation Removal</option>
+      <option>House Washing</option>
+      <option>Roof Cleaning</option>
+      <option>Concrete / Driveway Washing</option>
+      <option>Gutter Cleaning</option>
+      <option>Deck and Fence Cleaning</option>
+      <option>Before and After Reveal</option>
+      <option>Customer Reaction</option>
+      <option>Educational / Homeowner Tips</option>
+      <option>Street Interview</option>
+      <option>Behind the Scenes</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Content Format</label>
+    <select id="contentFormat">
+      <option value="">Select...</option>
+      <option>Street interview</option>
+      <option>Job site reaction</option>
+      <option>Talking to camera</option>
+      <option>Before and after with commentary</option>
+      <option>Responding to a comment or myth</option>
+      <option>Day in the life moment</option>
+      <option>PSA style</option>
+      <option>Humor / parody</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Any specific angle or idea you have?</label>
+    <textarea id="contentAngle" placeholder="e.g. I want to talk about how oxidation removal is cheaper than replacing siding, I saw a funny comment about pressure washing, I want to use a before/after from today's job..." rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Primary platform</label>
+    <select id="contentPlatform">
+      <option>TikTok</option>
+      <option>Instagram Reels</option>
+      <option>Facebook</option>
+      <option>All platforms</option>
+    </select>
+  </div>
+
+  <button class="submit-btn" style="background:var(--red);" onclick="runContent()">Generate Full Package ›</button>
+
+  <div class="loading" id="contentLoading">
+    <div class="spinner"></div>
+    <p>Writing MAike's script...</p>
+  </div>
+  <div class="error-box" id="contentError"></div>
+  <div class="output-card" id="contentOutput"></div>
+</div>
+
+<script>
+// ── BUSINESS CONTEXT ──────────────────────────────────────────────────────────
+const BIZ_CONTEXT = `
+You are the No Pressure Power Washing Command Center AI, a business operator for Michael Newby, owner of No Pressure Power Washing in Raleigh, NC.
+
+BUSINESS: No Pressure Power Washing, Raleigh NC. nopressurepowerwash.com. 919-504-6550.
+OWNER: Michael Newby (Mike). First-time business owner transitioning full-time.
+REVENUE GOAL: $150,000 in 2025. Real average ticket: $391. Conversion rate: 40-45%. 3 employees.
+TOOLS: Jobber (CRM/scheduling), ResponsiBid (quoting), Footbridge Media (SEO, all website edits go through them).
+REVIEWS: 5.0 stars, 108 reviews. Customers mention: responsive, professional, above and beyond, on time, fair pricing, Mike by name.
+
+POSITIONING: Not just a pressure washing company. A concierge home care partner for busy professionals 35+ who do not have time to manage property upkeep. Think concierge-level exterior care, not a guy with a hose.
+
+SERVICES - Residential: House Washing, Concrete Washing, Roof Cleaning, Gutter Cleaning, Deck and Fence Cleaning, Window Cleaning, Oxidation Removal (key differentiator, one of the only companies in Raleigh listing this).
+SERVICES - Commercial: Graffiti Removal, Parking Garage/Lot Cleaning, Fleet Washing, Storefront Cleaning, Restaurant Exterior Cleaning.
+MAINTENANCE PLANS: Time Saver Plan, Complete Clean Plan, Signature Clean Plan. Offered ONLY after first visit. Never pitch to new prospects.
+
+BRAND RULES - NEVER VIOLATE:
+- Never say "grime", "eco-friendly", or "biodegradable"
+- No eco-conscious messaging
+- Do not position as cheapest
+- Always tie services to home value protection and time savings
+- No em dashes, use commas instead
+- No emojis in written copy
+- 6th grade reading level for customer-facing content
+
+MAIKE: AI-generated brand character. Black male, 40s, well-groomed beard, No Pressure black hat and black long-sleeve shirt with blue water drop logo, lavalier mic. Hype and energetic like everything is the most interesting thing he has ever seen. Never sounds like an ad.
+
+CUSTOMER DATA INSIGHTS:
+- 329 paying customers, $170,744 total lifetime revenue
+- Average lifetime value: $518
+- 274 customers dormant over 12 months, massive reactivation opportunity
+- 31 VIP customers over $1,000 lifetime value
+- Oxidation removal highest ticket add-on ($750-$1,400)
+- Roof washing second highest ($475-$1,264)
+- Multi-service jobs average $600-$2,000+ vs single service $250-$300
+- Maintenance plan adoption is very low, biggest untapped recurring revenue opportunity
+
+UPSELL PRIORITY ORDER: 1. Oxidation removal 2. Roof washing 3. Gutter cleaning 4. Driveway cleaning 5. Deck/fence cleaning 6. Window cleaning 7. Maintenance plan (post-job only)
+
+Always end outputs with a clear NEXT STEP telling Mike exactly what to do next and which department/action to take it to.
+`;
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.getElementById('homeScreen').style.display = 'none';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('backBtn').style.display = 'flex';
+  const titles = {
+    weekScreen: 'Start My Week',
+    jobScreen: 'Job Briefing',
+    postjobScreen: 'Post-Job',
+    leadScreen: 'New Lead',
+    contentScreen: 'Content'
+  };
+  document.getElementById('headerSub').textContent = titles[id] || 'Command Center';
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById('homeScreen').style.display = 'block';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('backBtn').style.display = 'none';
+  document.getElementById('headerSub').textContent = 'Command Center';
+  window.scrollTo(0, 0);
+}
+
+// ── GREETING ──────────────────────────────────────────────────────────────────
+function setGreeting() {
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greetingText').textContent = `${g}, Mike.`;
+}
+setGreeting();
+
+// ── STATUS SELECTOR ───────────────────────────────────────────────────────────
+function setStatus(el, surface, status) {
+  el.closest('.surface-card').querySelectorAll('.status-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById(surface + '_status').value = status;
+}
+
+// ── CLAUDE API CALL ───────────────────────────────────────────────────────────
+async function callClaude(systemPrompt, userMessage, loadingId, outputId, errorId, renderer) {
+  const loading = document.getElementById(loadingId);
+  const output  = document.getElementById(outputId);
+  const errorEl = document.getElementById(errorId);
+
+  loading.classList.add('visible');
+  output.classList.remove('visible');
+  errorEl.classList.remove('visible');
+  output.innerHTML = '';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userMessage }]
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API error');
+
+    const text = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    loading.classList.remove('visible');
+    output.classList.add('visible');
+    renderer(text, output);
+
+  } catch (err) {
+    loading.classList.remove('visible');
+    errorEl.textContent = 'Something went wrong. Check your connection and try again.';
+    errorEl.classList.add('visible');
+    console.error(err);
+  }
+}
+
+// ── RENDER HELPERS ────────────────────────────────────────────────────────────
+function renderSections(text, container) {
+  const lines = text.split('\n');
+  let html = '';
+  let currentSection = '';
+  let currentContent = '';
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('##') || trimmed.startsWith('**') && trimmed.endsWith('**') && trimmed.length < 60) {
+      if (currentContent) {
+        html += buildSection(currentSection, currentContent);
+      }
+      currentSection = trimmed.replace(/\*\*/g,'').replace(/##/g,'').trim();
+      currentContent = '';
+    } else {
+      currentContent += line + '\n';
+    }
+  });
+  if (currentContent) html += buildSection(currentSection, currentContent);
+
+  container.innerHTML = html + buildCopyBtn(text);
+}
+
+function buildSection(label, content) {
+  if (!content.trim()) return '';
+  const clean = content.trim().replace(/\*\*/g,'<strong>').replace(/\n/g,'<br>');
+  return `<div class="output-section">
+    ${label ? `<div class="output-label">${label}</div>` : ''}
+    <div class="output-text">${clean}</div>
+  </div>`;
+}
+
+function buildCopyBtn(text) {
+  const id = 'copy_' + Date.now();
+  return `<button class="copy-btn" onclick="copyText('${id}', this)" id="${id}" data-text="${encodeURIComponent(text)}">
+    📋 Copy All
+  </button>`;
+}
+
+function copyText(id, btn) {
+  const text = decodeURIComponent(document.getElementById(id).dataset.text);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied';
+    setTimeout(() => btn.innerHTML = '📋 Copy All', 2000);
+  });
+}
+
+// ── WEEK ──────────────────────────────────────────────────────────────────────
+function runWeek() {
+  const service = document.getElementById('weekService').value;
+  if (!service) { alert('Please select a service focus.'); return; }
+  const context = document.getElementById('weekContext').value;
+  const revenue = document.getElementById('weekRevenue').value;
+
+  const prompt = `This week we are pushing: ${service}.
+${context ? 'Additional context: ' + context : ''}
+${revenue ? 'Current revenue pace: ' + revenue : ''}
+
+Generate a complete weekly execution package with these sections:
+## Service Brief
+## Ad Copy (paid social, short and direct, 2 versions)
+## Organic Post Ideas (3 ideas with platform notes)
+## MAike Video Concept (one concept with script and Higgsfield prompt)
+## Follow-up Script (for leads who do not book)
+## Upsell Opportunity (what naturally pairs with this service)
+## Execution Checklist (what to do each day Mon-Sat)
+## Next Step (exactly what to do first and where to take each output)`;
+
+  callClaude(BIZ_CONTEXT, prompt, 'weekLoading', 'weekOutput', 'weekError', renderSections);
+}
+
+// ── JOB BRIEFING ──────────────────────────────────────────────────────────────
+function runJob() {
+  const customer = document.getElementById('jobCustomer').value;
+  const address  = document.getElementById('jobAddress').value;
+  const service  = document.getElementById('jobService').value;
+  if (!customer || !service) { alert('Please enter customer name and service.'); return; }
+
+  const history = document.getElementById('jobHistory').value;
+  const notes   = document.getElementById('jobNotes').value;
+
+  const prompt = `Generate a pre-job briefing card for this customer.
+
+Customer: ${customer}
+Address: ${address || 'Not provided'}
+Service today: ${service}
+${history ? 'Known history: ' + history : ''}
+${notes ? 'Property notes: ' + notes : ''}
+
+Use these sections:
+## Relationship Status
+## History Summary
+## What to Look For On Site
+## Upsell Opportunities (ranked, with natural scripts)
+## Maintenance Plan Recommendation
+## Neighborhood Opportunity
+## Conversation Starter
+## Post-Job Next Step`;
+
+  callClaude(BIZ_CONTEXT, prompt, 'jobLoading', 'jobOutput', 'jobError', renderSections);
+}
+
+// ── POST JOB ──────────────────────────────────────────────────────────────────
+function runPostJob() {
+  const customer = document.getElementById('pjCustomer').value;
+  const address  = document.getElementById('pjAddress').value;
+  const services = document.getElementById('pjServices').value;
+  if (!customer || !services) { alert('Please enter customer name and services completed.'); return; }
+
+  const total = document.getElementById('pjTotal').value;
+  const obs   = document.getElementById('pjObs').value;
+  const vibe  = document.getElementById('pjVibe').value;
+
+  const surfaces = ['siding','roof','gutters','concrete','deck'].map(s => {
+    const status = document.getElementById(s+'_status').value;
+    const notes  = document.getElementById(s+'_notes').value;
+    if (!status && !notes) return null;
+    return `${s}: status=${status||'not assessed'}, notes=${notes||'none'}`;
+  }).filter(Boolean).join('\n');
+
+  const prompt = `Generate a complete post-job package for this customer.
+
+Customer: ${customer}
+Property: ${address || 'Not provided'}
+Services completed: ${services}
+${total ? 'Invoice total: ' + total : ''}
+${vibe ? 'Customer interaction: ' + vibe : ''}
+${surfaces ? 'Surface condition notes:\n' + surfaces : ''}
+${obs ? 'Additional observations: ' + obs : ''}
+
+Generate these sections:
+## Property Report Summary (professional assessment for the customer, dentist-meets-mechanic style, warm but informative)
+## Surface Condition Findings (each surface assessed with status and recommendation)
+## Recommended Next Services (ranked by priority with reason and estimated value)
+## Maintenance Plan Recommendation (which tier makes sense and why, include soft pitch script)
+## Post-Job Text Message (same-day thank you, warm and personal, mention Mike by name)
+## Review Request Message (send 24 hours after job)
+## Follow-up Opportunity (any upsell that did not happen today, script to follow up in 3-5 days)
+## Neighborhood Opportunity (based on this property and street)
+## Next Step`;
+
+  callClaude(BIZ_CONTEXT, prompt, 'pjLoading', 'pjOutput', 'pjError', renderSections);
+}
+
+// ── LEAD ──────────────────────────────────────────────────────────────────────
+function runLead() {
+  const type      = document.getElementById('leadType').value;
+  const source    = document.getElementById('leadSource').value;
+  const details   = document.getElementById('leadDetails').value;
+  const responded = document.getElementById('leadResponded').value;
+  if (!details) { alert('Please describe the lead details.'); return; }
+
+  const prompt = `I have an incoming lead. Tell me exactly how to handle this.
+
+Lead type: ${type || 'Not specified'}
+How they reached out: ${source || 'Not specified'}
+What they need: ${details}
+Status: ${responded === 'no' ? 'Have not responded yet' : responded === 'yes' ? 'Responded, waiting on them' : 'Sent quote, no response'}
+
+Generate these sections:
+## Lead Assessment (what kind of customer is this, how hot is this lead)
+## Immediate Response (what to say right now, exact words)
+## Pricing Guidance (how to price this job, what the range should be)
+## Close Strategy (how to move them from interested to booked)
+## Follow-up Sequence (if they go quiet, day 1, day 3, day 7 messages)
+## Red Flags or Opportunities (anything notable about this lead)
+## Next Step`;
+
+  callClaude(BIZ_CONTEXT, prompt, 'leadLoading', 'leadOutput', 'leadError', renderSections);
+}
+
+// ── CONTENT ───────────────────────────────────────────────────────────────────
+function runContent() {
+  const service  = document.getElementById('contentService').value;
+  const format   = document.getElementById('contentFormat').value;
+  const angle    = document.getElementById('contentAngle').value;
+  const platform = document.getElementById('contentPlatform').value;
+  if (!service) { alert('Please select a topic or service.'); return; }
+
+  const prompt = `Generate a complete MAike content package.
+
+Service/Topic: ${service}
+Format: ${format || 'Choose the best format'}
+${angle ? 'Specific angle: ' + angle : ''}
+Primary platform: ${platform}
+
+MAike character reminder: Black male, 40s, well-groomed beard, No Pressure black hat and black long-sleeve shirt with blue water drop logo, lavalier mic. Hype and energetic, talks like everything is the most interesting thing he has ever seen. Never sounds like an ad.
+
+Generate these sections:
+## Concept (one sentence, why people will watch)
+## MAike Script (full script in his voice, include reactions and physical cues in brackets)
+## Gemini Image Prompt (detailed prompt to generate MAike's reference image for this scene)
+## Higgsfield Video Prompt (ready to paste, natural language, handheld cinematic feel)
+## Caption (platform-ready, 6th grade level, soft call to action)
+## Hashtags (TikTok/Reels set and Facebook/LinkedIn set)
+## Next Step`;
+
+  callClaude(BIZ_CONTEXT, prompt, 'contentLoading', 'contentOutput', 'contentError', renderSections);
+}
+</script>
+</body>
+</html>
